@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Custom Pet Necklaces - Keep your furry friend close to your heart forever. Personalized jewelry with your pet's photo.">
+    <title>Forever Paws | Custom Pet Necklaces</title>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #d4a373; /* 温暖的金棕色 */
+            --secondary: #faedcd; /* 米色背景 */
+            --text: #333333;
+            --white: #ffffff;
+            --accent: #e63946;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; color: var(--text); background-color: #fdfbf7; line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+
+        /* 导航栏 */
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .nav-links a { margin-left: 20px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        select#lang-select { padding: 5px; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 100px 20px; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center; color: var(--white); }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary); color: var(--white); border-radius: 25px; font-weight: 700; transition: transform 0.2s; cursor: pointer; border: none; }
+        .btn:hover { transform: scale(1.05); background: #c59260; }
+
+        /* Brand Story */
+        .story { text-align: center; background: var(--secondary); border-radius: 10px; margin-top: 40px; }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { height: 300px; width: 100%; object-fit: cover; }
+        .product-info { padding: 20px; text-align: center; }
+        .price { font-size: 1.2rem; color: var(--primary); font-weight: 700; margin: 10px 0; }
+
+        /* Customize Modal */
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: var(--white); padding: 30px; border-radius: 10px; max-width: 500px; width: 90%; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        #preview-img { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; margin-top: 10px; display: none; border: 2px solid var(--primary); }
+
+        /* Reviews */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .review-card { background: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .stars { color: #f1c40f; margin-bottom: 10px; }
+
+        /* FAQ */
+        .faq-item { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .faq-question { font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-answer { display: none; margin-top: 10px; color: #666; }
+        .faq-item.active .faq-answer { display: block; }
+
+        /* Footer */
+        footer { background: #2c2c2c; color: #aaa; padding: 40px 20px; text-align: center; margin-top: 60px; }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { margin: 0 10px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* 简化版移动端隐藏导航 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Forever Paws</div>
+            <nav class="nav-links">
+                <a href="#products" data-i18n="nav_products">Products</a>
+                <a href="#about" data-i18n="nav_about">About Us</a>
+                <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+                <a href="#faq" data-i18n="nav_faq">FAQ</a>
+            </nav>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="it">🇮🇹 Italiano</option>
+                    <option value="pt">🇵🇹 Português</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="jp">🇯🇵 日本語</option>
+                    <option value="kr">🇰🇷 한국어</option>
+                    <option value="cn">🇨🇳 中文</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1 data-i18n="hero_title">Keep Your Best Friend Close to Your Heart</h1>
+        <p data-i18n="hero_subtitle" style="font-size: 1.2rem; margin-bottom: 30px;">Handcrafted custom necklaces featuring your beloved pet.</p>
+        <a href="#products" class="btn" data-i18n="hero_cta">Shop Now</a>
+    </div>
+
+    <!-- About / Story -->
+    <section id="about" class="story">
+        <h2 data-i18n="story_title">Our Warm Story</h2>
+        <p data-i18n="story_text" style="max-width: 800px; margin: 20px auto;">
+            Every pet leaves a paw print on our hearts. We started Forever Paws to honor that unconditional love. 
+            Whether they are waiting for you at home or playing across the rainbow bridge, our custom necklaces ensure 
+            they are always with you. Each piece is crafted with love, precision, and the deepest respect for your bond.
+        </p>
+    </section>
+
+    <!-- Products (Catalog) -->
+    <section id="products">
+        <h2 data-i18n="products_title" style="text-align: center; margin-bottom: 30px;">Our Collection</h2>
+        <div class="products-grid" id="product-list">
+            <!-- Products will be injected via JS -->
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <h2 data-i18n="reviews_title" style="text-align: center; margin-bottom: 30px;">Happy Parents</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"The detail is amazing. It looks exactly like my dog Max. I cried when I opened the box."</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Sarah M. (USA)</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Fast shipping and great communication via WhatsApp. Highly recommended!"</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Carlos R. (Spain)</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Beautiful quality silver. A perfect memorial for my cat."</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Emily W. (UK)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2 data-i18n="faq_title" style="text-align: center; margin-bottom: 30px;">Frequently Asked Questions</h2>
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">
+                <span data-i18n="faq_q1">How do I send my photo?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer" data-i18n="faq_a1">
+                Simply click "Customize" on the product, enter your pet's name, and click the WhatsApp button. You will be redirected to a chat with us where you can attach your photo directly.
+            </div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">
+                <span data-i18n="faq_q2">How long does shipping take?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer" data-i18n="faq_a2">
+                Production takes 3-5 days. Shipping to USA/Europe takes 7-12 business days.
+            </div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">
+                <span data-i18n="faq_q3">What materials do you use?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer" data-i18n="faq_a3">
+                We use high-quality Sterling Silver (925) and hypoallergenic stainless steel, safe for all skin types.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Shipping Info</a>
+        </div>
+        <p>&copy; 2024 Forever Paws. All rights reserved.</p>
+        <div style="margin-top: 10px; font-size: 1.5rem;">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-tiktok"></i>
+        </div>
+    </footer>
+
+    <!-- Customization Modal -->
+    <div id="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-product-title" style="margin-bottom: 20px;">Customize Your Necklace</h3>
+            
+            <div class="form-group">
+                <label data-i18n="lbl_pet_name">Pet's Name:</label>
+                <input type="text" id="pet-name" placeholder="e.g. Bella">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="lbl_upload">Upload Photo (Preview):</label>
+                <input type="file" id="photo-input" accept="image/*" onchange="previewImage(event)">
+                <img id="preview-img" src="" alt="Preview">
+                <p style="font-size: 0.8rem; color: #666; margin-top: 5px;" data-i18n="lbl_photo_note">*You will send this photo in the WhatsApp chat next.</p>
+            </div>
+
+            <button class="btn" style="width: 100%; background-color: #25D366;" onclick="submitToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> <span data-i18n="btn_whatsapp">Order on WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* -----------------------------------------------------------
+           1. 产品数据配置 (Product Data)
+           在这里修改你的产品信息、价格和图片URL
+           ----------------------------------------------------------- */
+        const products = [
+            {
+                id: 1,
+                name: "Classic Round Portrait Necklace",
+                price: 29.99,
+                img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+            },
+            {
+                id: 2,
+                name: "Heart Shaped Memory Pendant",
+                price: 34.99,
+                img: "https://images.unsplash.com/photo-1599643478518-17488fbbcd75?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 3,
+                name: "Full Body Cutout Keychain",
+                price: 24.99,
+                img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 4,
+                name: "Paw Print Engraved Disc",
+                price: 27.99,
+                img: "https://images.unsplash.com/photo-1602121971430-8041c29e1628?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            }
+        ];
+
+        /* -----------------------------------------------------------
+           2. 语言字典 (Language Dictionary)
+           原生代码实现多语言切换
+           ----------------------------------------------------------- */
+        const translations = {
+            en: {
+                nav_products: "Products", nav_about: "About Us", nav_reviews: "Reviews", nav_faq: "FAQ",
+                hero_title: "Keep Your Best Friend Close to Your Heart",
+                hero_subtitle: "Handcrafted custom necklaces featuring your beloved pet.",
+                hero_cta: "Shop Now",
+                story_title: "Our Warm Story",
+                story_text: "Every pet leaves a paw print on our hearts. We craft each piece with love to honor that unconditional bond.",
+                products_title: "Our Collection",
+                btn_customize: "Customize",
+                reviews_title: "Happy Parents",
+                faq_title: "Frequently Asked Questions",
+                faq_q1: "How do I send my photo?",
+                faq_a1: "Click 'Customize', enter name, then click WhatsApp. Send the photo in the chat.",
+                faq_q2: "How long does shipping take?",
+                faq_a2: "Production: 3-5 days. Shipping: 7-12 days.",
+                faq_q3: "What materials do you use?",
+                faq_a3: "Sterling Silver (925) and Stainless Steel.",
+                lbl_pet_name: "Pet's Name:",
+                lbl_upload: "Upload Photo (Preview):",
+                lbl_photo_note: "*You will send this photo in the WhatsApp chat next.",
+                btn_whatsapp: "Order on WhatsApp"
+            },
+            es: {
+                nav_products: "Productos", nav_about: "Nosotros", nav_reviews: "Reseñas", nav_faq: "Preguntas",
+                hero_title: "Lleva a tu mejor amigo cerca del corazón",
+                hero_subtitle: "Collares personalizados hechos a mano con tu mascota.",
+                hero_cta: "Comprar Ahora",
+                story_title: "Nuestra Historia",
+                story_text: "Cada mascota deja una huella. Creamos cada pieza con amor para honrar ese vínculo.",
+                products_title: "Nuestra Colección",
+                btn_customize: "Personalizar",
+                reviews_title: "Clientes Felices",
+                faq_title: "Preguntas Frecuentes",
+                faq_q1: "¿Cómo envío la foto?",
+                faq_a1: "Haz clic en 'Personalizar', ingresa el nombre y luego WhatsApp. Envía la foto allí.",
+                faq_q2: "¿Tiempo de envío?",
+                faq_a2: "Producción: 3-5 días. Envío: 7-12 días.",
+                faq_q3: "¿Qué materiales usan?",
+                faq_a3: "Plata Esterlina (925) y Acero Inoxidable.",
+                lbl_pet_name: "Nombre de Mascota:",
+                lbl_upload: "Subir Foto (Vista previa):",
+                lbl_photo_note: "*Enviarás esta foto en el chat de WhatsApp.",
+                btn_whatsapp: "Pedir por WhatsApp"
+            },
+            cn: {
+                nav_products: "产品目录", nav_about: "关于我们", nav_reviews: "客户好评", nav_faq: "常见问题",
+                hero_title: "将挚爱永远珍藏心间",
+                hero_subtitle: "纯手工定制宠物纪念项链，独一无二。",
+                hero_cta: "立即定制",
+                story_title: "温暖品牌故事",
+                story_text: "每只宠物都是家人。我们用心打造每一件饰品，纪念这份无条件的爱。",
+                products_title: "精选系列",
+                btn_customize: "开始定制",
+                reviews_title: "客户反馈",
+                faq_title: "常见问题",
+                faq_q1: "如何发送照片？",
+                faq_a1: "点击定制，输入名字后跳转WhatsApp，在聊天窗口发送照片即可。",
+                faq_q2: "运输需要多久？",
+                faq_a2: "制作3-5天，运输7-12天。",
+                faq_q3: "材质是什么？",
+                faq_a3: "925纯银或医疗级不锈钢。",
+                lbl_pet_name: "宠物名字:",
+                lbl_upload: "上传照片 (预览):",
+                lbl_photo_note: "*请在接下来的WhatsApp对话中发送原图。",
+                btn_whatsapp: "通过 WhatsApp 下单"
+            }
+            // ... 可按需添加其他语言 (FR, DE, IT, PT, RU, JP, KR)
+        };
+
+        // 简单的对象合并，用于填充未翻译的语言默认为英文
+        const defaultLang = translations.en;
+        ['fr', 'de', 'it', 'pt', 'ru', 'jp', 'kr'].forEach(lang => {
+            if (!translations[lang]) translations[lang] = defaultLang; // 暂用英语占位
+        });
+
+        /* -----------------------------------------------------------
+           3. 页面逻辑 (Logic)
+           ----------------------------------------------------------- */
+        
+        // 初始化产品列表
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <div class="price">$${p.price}</div>
+                        <button class="btn" onclick="openModal('${p.name}', ${p.price})" data-i18n="btn_customize">Customize</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // 重新应用当前语言翻译
+            const currentLang = document.getElementById('lang-select').value;
+            changeLanguage(currentLang);
+        }
+
+        let currentProduct = "";
+        let currentPrice = 0;
+
+        function openModal(prodName, prodPrice) {
+            currentProduct = prodName;
+            currentPrice = prodPrice;
+            document.getElementById('modal-product-title').innerText = prodName;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 图片预览
+        function previewImage(event) {
+            const output = document.getElementById('preview-img');
+            output.style.display = 'block';
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.onload = function() {
+                URL.revokeObjectURL(output.src)
+            }
+        }
+
+        // 核心功能：跳转 WhatsApp
+        function submitToWhatsApp() {
+            const petName = document.getElementById('pet-name').value;
+            if(!petName) {
+                alert("Please enter your pet's name.");
+                return;
+            }
+
+            const phoneNumber = "8615001838848"; // 你的号码
+            
+            // 构建消息文本
+            const message = `Hello! I would like to order:
+Product: ${currentProduct}
+Price: $${currentPrice}
+Pet Name: ${petName}
+
+(I am attaching the photo now)`;
+
+            // URL 编码
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // 打开新窗口
+            window.open(url, '_blank');
+            closeModal();
+        }
+
+        // 切换语言
+        function changeLanguage(lang) {
+            const texts = translations[lang] || translations['en'];
+            const elements = document.querySelectorAll('[data-i18n]');
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (texts[key]) {
+                    el.innerText = texts[key];
+                }
+            });
+        }
+
+        // 页面加载运行
+        window.onload = function() {
+            renderProducts();
+        };
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+
+    </script>
+</body>
+</html>
